@@ -1,38 +1,34 @@
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
+    id("org.jetbrains.kotlin.plugin.compose")
 }
 
 android {
-    namespace = "com.lynx.yemenbuild"
-    compileSdk = 34
+    namespace = "com.moto.hiddensettings"
+    compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.lynx.yemenbuild"
+        applicationId = "com.moto.hiddensettings"
         minSdk = 24
-        targetSdk = 34
-        versionCode = 18
-        versionName = "3.1.0-StudioAndGitHub"
-    }
+        targetSdk = 35
+        versionCode = 1
+        versionName = "1.0.0"
 
-    signingConfigs {
-        create("yemenbuild") {
-            storeFile = file("yemenbuild.keystore")
-            storePassword = "yemen_build_keystore_2026"
-            keyAlias = "yb_key"
-            keyPassword = "yemen_build_keystore_2026"
-            enableV1Signing = true
-            enableV2Signing = true
-        }
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
-        getByName("debug") {
-            signingConfig = signingConfigs.getByName("yemenbuild")
-        }
         release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+        debug {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("yemenbuild")
         }
     }
 
@@ -46,19 +42,23 @@ android {
     }
 
     buildFeatures {
-        viewBinding = true
+        compose = true
     }
 }
 
 dependencies {
-    implementation(project(":shared-db"))
-    implementation("androidx.core:core-ktx:1.12.0")
-    implementation("androidx.appcompat:appcompat:1.6.1")
-    implementation("com.google.android.material:material:1.11.0")
-    implementation("androidx.constraintlayout:constraintlayout:2.1.4")
-    implementation("androidx.recyclerview:recyclerview:1.3.2")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
-    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.7.0")
-    implementation("com.squareup.okhttp3:okhttp:4.12.0")
-    implementation("com.squareup.okhttp3:okhttp-dnsoverhttps:4.12.0")
+    val composeBom = platform("androidx.compose:compose-bom:2024.10.01")
+    implementation(composeBom)
+    androidTestImplementation(composeBom)
+
+    implementation("androidx.core:core-ktx:1.15.0")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
+    implementation("androidx.activity:activity-compose:1.9.3")
+    implementation("androidx.compose.ui:ui")
+    implementation("androidx.compose.ui:ui-graphics")
+    implementation("androidx.compose.ui:ui-tooling-preview")
+    implementation("androidx.compose.material3:material3")
+    implementation("androidx.compose.material:material-icons-extended")
+
+    debugImplementation("androidx.compose.ui:ui-tooling")
 }

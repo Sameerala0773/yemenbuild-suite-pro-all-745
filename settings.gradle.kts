@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "YemenBuild_Suite"
-include(":app", ":aistudio", ":adawat", ":shared-db")
+rootProject.name = "MotoHiddenSettings"
+include(":app")
